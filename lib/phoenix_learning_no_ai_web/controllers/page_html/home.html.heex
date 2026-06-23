@@ -1,0 +1,57 @@
+<Layouts.flash_group flash={@flash} />
+
+<div class="px-4 py-16 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-2xl">
+    <%= if @current_scope do %>
+      <h1 class="text-3xl font-semibold tracking-tight">
+        Welcome, {@current_scope.user.email}
+      </h1>
+
+      <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <.link
+          href={~p"/users/settings"}
+          class="group relative rounded-box px-6 py-6 text-sm font-semibold leading-6"
+        >
+          <span class="absolute inset-0 rounded-box bg-base-200 transition group-hover:bg-base-300 group-hover:scale-105">
+          </span>
+          <span class="relative flex flex-col gap-2">
+            <span class="text-base-content/50 text-xs font-normal">Account</span>
+            Settings
+          </span>
+        </.link>
+
+        <.link
+          href="/todos"
+          class="group relative rounded-box px-6 py-6 text-sm font-semibold leading-6"
+        >
+          <span class="absolute inset-0 rounded-box bg-base-200 transition group-hover:bg-base-300 group-hover:scale-105">
+          </span>
+          <span class="relative flex flex-col gap-2">
+            <span class="text-base-content/50 text-xs font-normal">All users</span>
+            All Todos
+          </span>
+        </.link>
+
+        <.link
+          href="/users/todos"
+          class="group relative rounded-box px-6 py-6 text-sm font-semibold leading-6"
+        >
+          <span class="absolute inset-0 rounded-box bg-base-200 transition group-hover:bg-base-300 group-hover:scale-105">
+          </span>
+          <span class="relative flex flex-col gap-2">
+            <span class="text-base-content/50 text-xs font-normal">My todos</span>
+            Wohn Todos
+          </span>
+        </.link>
+      </div>
+    <% else %>
+      <h1 class="text-3xl font-semibold tracking-tight">Welcome</h1>
+      <p class="mt-4 text-base-content/70">Please log in or create an account to continue.</p>
+
+      <div class="mt-8 flex gap-4">
+        <.link href={~p"/users/log-in"} class="btn btn-primary">Log in</.link>
+        <.link href={~p"/users/register"} class="btn btn-outline">Register</.link>
+      </div>
+    <% end %>
+  </div>
+</div>

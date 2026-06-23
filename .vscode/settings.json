@@ -1,0 +1,7 @@
+{
+  "elixirLS.elixirPath": "/home/marco/.elixir-install/installs/elixir/1.19.0-otp-28/bin/elixir",
+  "elixirLS.erlangPath": "/home/marco/.elixir-install/installs/otp/28.1/bin",
+  "[elixir]": {
+    "editor.defaultFormatter": "JakeBecker.elixir-ls"
+  }
+}
